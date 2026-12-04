@@ -32,8 +32,10 @@ error handling.]
 
 ## Verify when done
 
-- [ ] [Specific, checkable condition]
-- [ ] [Specific, checkable condition]
-- [ ] No type or lint errors
+- [ ] When [trigger], [observable result]
+- [ ] When [failure or empty case], [observable result]
 - [ ] No console or runtime errors
-- [ ] [Project build command] passes
+- [ ] `[type check command]` passes
+- [ ] `[lint command]` passes
+- [ ] `[test command]` passes (omit when Test is "none" in ai-workflow-rules.md)
+- [ ] `[build command]` passes

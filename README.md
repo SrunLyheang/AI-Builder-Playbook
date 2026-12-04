@@ -11,11 +11,27 @@ had in mind. These skills close the gaps first.
 
 | Step | Skill | What it does | Output |
 | ---- | ----- | ------------ | ------ |
-| 1 | `plan-app` | Interviews you one question at a time, pushes back on vague answers, offers options with a recommendation when you are unsure | `context/` files, `CLAUDE.md` or `AGENTS.md`, `context/specs/00-build-plan.md` |
+| 1 | `plan-app` | Interviews you in short batches of questions on one topic at a time, pushes back on vague answers, offers options with a recommendation when you are unsure | `context/` files, `CLAUDE.md` or `AGENTS.md`, `context/specs/00-build-plan.md` |
 | 2 | `spec-unit` | Writes the spec for the next unit in the build plan | `context/specs/NN-unit-name.md` |
-| 3 | `build-unit` | Implements that unit exactly as specified, verifies it, updates the tracker | Code, updated `context/progress-tracker.md` |
+| 3 | `build-unit` | Implements that unit exactly as specified, verifies it, updates the tracker | Code, updated `context/progress-tracker.md` and `context/log.md` |
 
 Run step 1 once per project. Repeat steps 2 and 3 for every unit.
+
+Each skill ends with a short, scannable recap (what was made, your one
+next action, a numbered list of what it contains) in a terse "caveman"
+voice that saves tokens, then a ready-to-paste prompt for the next step.
+Questions and recommendations stay in full sentences, and the files
+themselves stay full prose so the next session cannot misread them.
+Paste it into a new session: everything the next step needs is in the
+files, so you don't carry a long conversation along.
+
+The entry point tells the agent to read only the context files a task
+needs: the progress tracker and architecture every session, the rest
+when the task touches them. The progress tracker stays short because
+each finished unit's detail moves to `log.md`.
+
+See [`examples/readlater`](examples/readlater) for a finished planning
+run and a first spec.
 
 ```
 your-project/
@@ -27,7 +43,8 @@ your-project/
     ├── code-standards.md
     ├── ai-workflow-rules.md
     ├── progress-tracker.md
-    ├── planning-notes.md
+    ├── planning-notes.md     # raw planning decisions, not loaded by default
+    ├── log.md                # history of finished units, not loaded by default
     └── specs/
         ├── 00-build-plan.md
         ├── 01-first-unit.md
@@ -79,6 +96,12 @@ Unit 01 works. Close it out.
 
 In Claude Code you can also call them directly: `/plan-app`,
 `/spec-unit`, `/build-unit`.
+
+## Testing changes to the skills
+
+[`tests/trigger-prompts.md`](tests/trigger-prompts.md) lists prompts that
+should and should not trigger each skill, plus behavior to check. Run
+them after changing a skill's description.
 
 ## Credit
 

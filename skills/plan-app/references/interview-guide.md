@@ -1,9 +1,14 @@
 # Interview Guide
 
-Topics in order. For each: what must be answerable by the end, starter
+Topics in order. For each: what must be settled by the end, starter
 questions, and what to push back on. The starter questions are openers;
 follow the user's answers rather than reading the list aloud. Skip a
 question when an earlier answer or the existing code already covers it.
+
+**Batching.** Group a topic's questions into batches of one to four
+that can be answered independently (see Ground rules in SKILL.md).
+Questions marked **(alone)** need thought and go in a batch by
+themselves. A typical topic takes one to three batches.
 
 ## Contents
 
@@ -28,7 +33,7 @@ question when an earlier answer or the existing code already covers it.
 
 - What problem does this solve, and how is that problem handled today?
 - If it worked perfectly, what would be different for the person using it?
-- Can you say what it does in one sentence, without the word "and"?
+- Can you say what it does in one sentence, without the word "and"? **(alone)**
 
 **Push back when** the sentence describes a category ("a productivity
 app") instead of an action ("turns a bank export into a monthly spending
@@ -53,7 +58,7 @@ user type multiplies screens, permissions, and tests.
 moment the app delivers its value.
 
 - Walk me through the first visit, click by click. What is on the first
-  screen?
+  screen? **(alone)**
 - At which step does the user get the thing they came for?
 - What does the user see when there is no data yet?
 - What happens when a step fails (bad input, upload fails, AI returns
@@ -72,6 +77,7 @@ and behind it.
 one, and an explicit list of what is not being built.
 
 - List everything you imagine this app doing. (Let them get it all out.)
+  **(alone)**
 - If you could ship only three of these, which three?
 - For each of the rest: later, or never?
 - What would a user reasonably expect that you are choosing to leave out?
@@ -120,7 +126,7 @@ by hand without a reason.
 **Must be answerable:** The most technically complex parts, and what
 could go wrong.
 
-- Which part of this are you least sure how to build?
+- Which part of this are you least sure how to build? **(alone)**
 - Is there anything slow (AI calls, video processing, large imports)?
   What does the user see while waiting?
 - Which outside services does it depend on? What do they cost, what are
@@ -147,7 +153,7 @@ accessed, auth, file storage, background jobs, AI or other external
 APIs, hosting, testing.
 
 For each layer the user has not decided, use the options format from
-SKILL.md: two or three options with trade-offs, one recommendation with
+SKILL.md, up to four layers per batch: two or three options with trade-offs, one recommendation with
 reasons, and why each of the others loses for this project.
 
 **Push back when** a choice comes from hype rather than need, when a
@@ -202,7 +208,9 @@ an agent must not touch.
 - Which files or folders are off limits to the agent (generated
   components, migrations, vendored code)?
 - Which commands verify a change (build, lint, type check, test)?
-- How do you use git: a branch per unit, commit messages, who pushes?
+- Will the project use git? If so: does a repository exist yet, a branch
+  per unit, commit messages, who pushes? (No repository yet means unit 01
+  runs `git init`.)
 
 Aim for at least four invariants. A good invariant is a rule whose
 violation is visible in a code review, written as a statement, not a
@@ -229,44 +237,22 @@ context files are written.
 | Everything is in scope | "If the deadline were two weeks, what would you cut?" |
 
 Every response in this table is followed by your recommended answer and
-the reason for it, as described under "Vague answers are never accepted"
-in SKILL.md.
-
-Stop pushing on a point once the user has given a concrete answer, or
-has heard the concern and made an informed choice. Record the choice and the reason, then move on.
+the reason for it, per "The answer rule" in SKILL.md.
 
 ## 12. Readiness checklist
 
-The interview is done when the user can answer all of these without
-hesitating. Check every line before writing files.
+The interview is done when every **Must be answerable** line in topics
+1 to 10 has a concrete answer the user confirmed (skip Design for
+projects with no interface). Check them all before writing files, and
+in particular confirm these, which are easy to leave half-answered:
 
-**Product**
+- [ ] Out of scope is a long, explicit list, not two vague lines
+- [ ] Every layer of the stack has a reason tied to this project
+- [ ] Folder ownership uses exact folder names
+- [ ] Four or more invariants, written as rules
+- [ ] Every color has a named token (if there is an interface)
+- [ ] The real verify commands (build, lint, type check, test)
+- [ ] Protected files and the git approach
 
-- [ ] What the application does, in one sentence
-- [ ] The primary user and their core need
-- [ ] The step-by-step flow from sign-up (or first open) to core value
-- [ ] The three most important features for the first version
-- [ ] What is explicitly out of scope
-
-**Technical**
-
-- [ ] The full stack, with a reason for each choice
-- [ ] Where data lives: database, file storage, cache
-- [ ] How authentication and ownership work
-- [ ] System boundaries: which folder owns which responsibility
-- [ ] The rules the codebase must never violate (four or more)
-
-**Design** (skip if there is no interface)
-
-- [ ] Colors as named tokens, typography, border radius scale
-- [ ] The component library
-- [ ] The high-level layout
-
-**Process**
-
-- [ ] The commands that verify a change
-- [ ] Protected files
-- [ ] The git approach
-
-Anything still unchecked is either asked now or written down as an open
-question with a working assumption.
+Anything still unanswered is either asked now or written down as an
+open question with a working assumption.

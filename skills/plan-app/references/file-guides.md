@@ -1,8 +1,8 @@
 # File Guides
 
-What each context file is for, what it must contain, and how it usually
-goes wrong. Write every file from `context/planning-notes.md` and the
-conversation. Do not add decisions the user never made.
+What each context file is for, what good looks like, and how it usually
+goes wrong. The section structure is in the matching template. Write
+every file from `context/planning-notes.md` and the conversation. Do not add decisions the user never made.
 
 General rules for all files:
 
@@ -20,10 +20,6 @@ General rules for all files:
 
 **Job:** defines what is being built and why. The agent uses it to
 resolve ambiguity in a spec.
-
-**Contains:** one-paragraph overview; numbered goals; the core user flow
-step by step; features by category; in scope; out of scope; success
-criteria.
 
 **Good looks like**
 
@@ -48,10 +44,6 @@ the auth model, and the invariants. This is the most important file;
 without it the agent makes reasonable-looking decisions that slowly
 corrupt the codebase.
 
-**Contains:** stack table (layer, technology, role); system boundaries
-with exact folder names; storage model; auth and access model; AI or
-background task model if relevant; invariants.
-
 **Good looks like**
 
 - Every technology has a stated role, and pinned major versions where
@@ -72,15 +64,12 @@ review, rewrite it.
 **Job:** defines the visual language so the agent never makes a visual
 decision by itself.
 
-**Contains:** theme description; color tokens with variable names and
-hex values; typography; border radius scale; component library and how
-components are added; layout patterns; icons.
-
 **Good looks like**
 
 - Every color the app needs is a named token: backgrounds, surfaces,
-  text levels, accent and its hover state, border, error, success,
-  warning.
+  text levels, accent and its hover state, border, focus ring, disabled,
+  error, success, warning. The template's table is the minimum; add rows,
+  never leave one for the agent to invent.
 - Layout patterns describe this app's real structure: how the sidebar
   behaves, how modals open, what the navbar holds, what changes on
   mobile.
@@ -97,11 +86,6 @@ entry point.
 **Job:** keeps the code consistent from the first unit to the last, so
 unit twenty looks like unit five.
 
-**Contains:** general principles; language rules (typing strictness,
-error handling, naming); framework conventions; styling rules; API or
-route structure (validation, auth check, response shape); data and
-storage rules; file organization with what belongs in each folder.
-
 **Good looks like**
 
 - Rules are checkable: "No `any`; use explicit types", "Every route
@@ -113,18 +97,12 @@ storage rules; file organization with what belongs in each folder.
 - File organization matches the boundaries in `architecture.md` exactly.
 
 **Common failure:** generic advice ("write clean code"). Each rule
-should be one the agent could otherwise get wrong in this stack. Rename
-the template's sections to fit the stack; the template's TypeScript and
-Next.js headings are examples.
+should be one the agent could otherwise get wrong in this stack.
 
 ## ai-workflow-rules.md
 
 **Job:** makes the agent disciplined: how to scope work, when to split
 it, what to do when a requirement is missing, what to verify.
-
-**Contains:** approach; scoping rules; when to split work; handling
-missing requirements; protected files; keeping docs in sync; checklist
-before moving to the next unit.
 
 **Good looks like**
 
@@ -132,8 +110,8 @@ before moving to the next unit.
 - The missing-requirements section says exactly what to do: stop, add
   the question to the progress tracker, ask the user.
 - Protected files are listed by path.
-- The final checklist names this project's real commands (the actual
-  build, lint, and test commands).
+- The Verify Commands section names this project's real commands; no
+  template example survives.
 
 **Common failure:** leaving the template's generic text. The "when to
 split" list and the protected files must come from this project.
@@ -141,19 +119,20 @@ split" list and the protected files must come from this project.
 ## progress-tracker.md
 
 **Job:** restores full context at the start of every session. It is the
-one file that changes constantly.
-
-**Contains:** current phase; current goal; completed; in progress; next
-up; open questions; architecture decisions; session notes.
+one file that changes constantly, and it is read every session, so it
+must stay short (under about 80 lines). Detail about finished units
+moves to `context/log.md` when each unit is closed.
 
 **At the end of planning it should hold**
 
 - Current phase: Planning complete, build not started
-- Next up: unit 01 from the build plan
+- Next up: Unit 01 and its name, spelled as in the build plan
+- Needs spec: empty
 - Open questions: everything left undecided, each with its working
   assumption
 - Architecture decisions: each significant choice with the reason, and
   the options that were rejected and why
+- Future ideas: features deferred during the interview, with the reason
 - Session notes: anything a fresh session needs to know
 
 **Common failure:** dropping the reasons. "Chose Postgres" is far less
@@ -162,10 +141,12 @@ data is relational and the user already knows SQL".
 
 ## Entry point (CLAUDE.md / AGENTS.md)
 
-**Job:** the file the agent reads first, telling it to read the context
-files in order and keep them updated.
+**Job:** the file the agent reads first. It says which context file to
+read for which kind of task, so a session loads only what it needs: the
+progress tracker and architecture always, the rest when the task touches
+them.
 
-Keep it short. List only files that exist. Add a line pointing to
-`context/specs/00-build-plan.md` and noting that each unit is specified
-in `context/specs/` before it is built. If the file already exists,
-append this section and leave the rest untouched.
+Keep it short and keep the template's tiers. List only context files
+that exist; the build plan line is always included.
+If the file already exists, append this section and leave the rest
+untouched.

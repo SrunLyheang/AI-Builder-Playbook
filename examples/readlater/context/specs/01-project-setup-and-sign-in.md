@@ -1,0 +1,77 @@
+# Unit 01: Project setup and GitHub sign-in
+
+## Goal
+
+Create the Next.js app with Tailwind, shadcn/ui, and the color tokens,
+where every page except `/sign-in` requires a session and `/sign-in`
+signs in with GitHub through Auth.js.
+
+## Design
+
+- `/sign-in`: centered card on `--bg-base`, max width 360px,
+  `--bg-surface`, radius 8px. App name (20px semibold), one line in
+  `--text-muted` ("Save links. Read them later."), and a full-width
+  "Continue with GitHub" button in `--accent-primary` with
+  `--accent-fg` text and the Lucide `Github` icon at 18px.
+- `/`: top bar with "Readlater" on the left and the avatar menu on the
+  right (avatar 28px, menu with "Sign out"). Below it, the empty-state
+  text "Nothing to read. Paste a link above." in `--text-muted`. No save
+  field yet.
+- Sign-in error (GitHub denied or failed): inline message in
+  `--state-error` under the button: "Sign-in failed. Try again."
+
+## Implementation
+
+### Tokens
+
+`app/globals.css`: every token from `ui-context.md` as a CSS custom
+property, mapped into Tailwind's theme so classes such as `bg-surface`
+and `text-muted` exist.
+
+### Auth
+
+`auth.ts` at the root: Auth.js with the GitHub provider, reading
+`AUTH_GITHUB_ID` and `AUTH_GITHUB_SECRET` from the environment. Export
+`auth`, `signIn`, `signOut`. `middleware.ts` redirects any request
+without a session to `/sign-in`, except `/sign-in` and `/api/auth/*`.
+
+### Pages
+
+- `app/sign-in/page.tsx`: the card above; the button submits a server
+  action calling `signIn("github", { redirectTo: "/" })`. Reads
+  `?error=` to show the error line.
+- `app/page.tsx`: server component; renders `components/top-bar.tsx`
+  and the empty state.
+- `components/top-bar.tsx`: receives `user: { name, image }`; avatar
+  menu uses shadcn `DropdownMenu`; "Sign out" calls `signOut`.
+
+### Environment
+
+`.env.example` listing `AUTH_SECRET`, `AUTH_GITHUB_ID`,
+`AUTH_GITHUB_SECRET`, with a comment on where to create the GitHub
+OAuth app.
+
+## Out of Scope
+
+- Database and any persistence beyond the Auth.js JWT session
+- Queue / Read tabs, the save field
+- Any sign-in method other than GitHub
+
+## Dependencies
+
+- next-auth — GitHub sign-in and sessions
+- tailwindcss — styling
+- shadcn/ui (button, dropdown-menu, avatar) — base components
+- lucide-react — icons
+
+## Verify when done
+
+- [ ] Visiting `/` signed out redirects to `/sign-in`
+- [ ] Signing in with GitHub lands on `/` showing the avatar and empty state
+- [ ] "Sign out" returns to `/sign-in`
+- [ ] Denying access on GitHub shows the error line
+- [ ] No raw hex values in `components/` or `app/` outside `globals.css`
+- [ ] No console or runtime errors
+- [ ] `npm run typecheck` passes
+- [ ] `npm run lint` passes
+- [ ] `npm run build` passes

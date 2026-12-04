@@ -2,49 +2,46 @@
 
 ## Overview
 
-[One paragraph describing what this application does,
-who it's for, and what problem it solves.]
+[One paragraph: what this application does, who it is for, and what
+problem it solves.]
 
 ## Goals
 
-1. [Goal one — specific and measurable]
+1. [Goal — specific and measurable, e.g. A user can import a 1,000-row
+   file in under ten seconds]
 2. [Goal two]
 3. [Goal three]
 
 ## Core User Flow
 
-1. [Step one — e.g. User signs in]
+1. [Step — what the user does and what they see]
 2. [Step two]
-3. [Step three]
-4. [Continue until the core flow is complete]
+3. [Continue until the user gets the value they came for]
 
 ## Features
 
-### [Feature Category One]
+### [Feature Category]
 
 - [Feature description]
-- [Feature description]
 
-### [Feature Category Two]
+### [Feature Category]
 
-- [Feature description]
 - [Feature description]
 
 ## Scope
 
 ### In Scope
 
-- [What you are building]
-- [What you are building]
+- [What is being built in v1]
 
 ### Out of Scope
 
-- [What you are explicitly not building]
-- [What you are explicitly not building]
+- [What is explicitly not being built — make this list long; include
+  what an agent would add unprompted]
 
 ## Success Criteria
 
-1. [Specific, verifiable condition — e.g. A signed-in
-   user can create and open a project]
+1. [Checkable condition — e.g. A signed-in user can create and open a
+   project]
 2. [Condition two]
 3. [Condition three]

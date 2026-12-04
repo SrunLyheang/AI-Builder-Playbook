@@ -1,15 +1,16 @@
 # Progress Tracker
 
-Update this file after every meaningful implementation
-change.
+Read at the start of every session, so keep it under about 80 lines.
+When a unit is closed, move its detail to `context/log.md` and leave one
+line under Completed.
 
 ## Current Phase
 
-- [e.g. Not started / In progress / Complete]
+- [e.g. Planning complete, build not started / Building / Complete]
 
 ## Current Goal
 
-- [What you are building right now]
+- [What is being built right now]
 
 ## Completed
 
@@ -21,16 +22,19 @@ change.
 
 ## Next Up
 
-- [First unit to build]
+- [First unit to build, e.g. Unit 01: Auth pages]
 
 ## Open Questions
 
-- [Any unresolved product or technical decisions]
+- [Unresolved product or technical decision — working assumption: ...]
 
 ## Architecture Decisions
 
-- [Decisions made that affect the system design or
-  data model — include why the decision was made]
+- [Decision — why it was made — options rejected and why]
+
+## Future Ideas
+
+- [Feature deferred to after v1 — reason it was deferred]
 
 ## Session Notes
 

@@ -34,6 +34,7 @@ error handling.]
 
 - [ ] [Specific, checkable condition]
 - [ ] [Specific, checkable condition]
-- [ ] No type or lint errors
 - [ ] No console or runtime errors
-- [ ] [Project build command] passes
+- [ ] `[type check command]` passes
+- [ ] `[lint command]` passes
+- [ ] `[build command]` passes

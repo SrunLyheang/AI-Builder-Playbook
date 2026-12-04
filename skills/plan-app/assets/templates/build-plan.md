@@ -1,16 +1,15 @@
 # Build Plan
 
 Units are built in this order. Each unit gets its own spec file in
-`context/specs/` (written just before it is built) and is tracked in
-`context/progress-tracker.md`. Status lives in the progress tracker,
-not here.
+`context/specs/`, written just before it is built. Status lives in
+`context/progress-tracker.md`, not here.
 
 ## Units
 
-| #  | Unit name | Boundary | Depends on |
-| -- | --------- | -------- | ---------- |
-| 01 | [name]    | [e.g. UI / API / database / auth] | — |
-| 02 | [name]    | [boundary] | 01 |
+| #  | Unit name | Boundary                          | Depends on |
+| -- | --------- | --------------------------------- | ---------- |
+| 01 | [name]    | [e.g. UI / API / database / auth] | —          |
+| 02 | [name]    | [boundary]                        | 01         |
 
 ## Unit Details
 

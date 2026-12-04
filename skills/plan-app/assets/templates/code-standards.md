@@ -1,53 +1,52 @@
 # Code Standards
 
+Section headings below are examples from a TypeScript and Next.js
+project. Rename them for this project's stack and drop any that do not
+apply.
+
 ## General
 
 - [Principle — e.g. Keep modules small and single-purpose]
-- [Principle — e.g. Fix root causes, do not layer workarounds]
-- [Principle — e.g. Do not mix unrelated concerns in one
-  component or route]
+- [Principle — e.g. Fix root causes; do not layer workarounds]
 
-## TypeScript
+## [Language — e.g. TypeScript]
 
-- [Rule — e.g. Strict mode is required throughout the project]
-- [Rule — e.g. Avoid any — use explicit interfaces or narrowly
-  scoped types]
-- [Rule — e.g. Validate unknown external input at system
-  boundaries before trusting it]
+- [Rule — e.g. Strict mode everywhere]
+- [Rule — e.g. No any; use explicit types]
+- [Rule — e.g. Validate external input at system boundaries]
 
 ## [Framework — e.g. Next.js]
 
 - [Convention — e.g. Default to server components]
-- [Convention — e.g. Add use client only when browser
-  interactivity requires it]
-- [Convention — e.g. Keep route handlers focused on a
-  single responsibility]
+- [Convention — e.g. Add "use client" only for browser interactivity]
 
 ## Styling
 
-- [Rule — e.g. Use CSS custom property tokens — no
-  hardcoded hex values]
-- [Rule — e.g. Follow the border radius scale defined
-  in ui-context.md]
+- [Rule — e.g. Use color tokens from ui-context.md; no hardcoded values]
+- [Rule — e.g. Use the border radius scale in ui-context.md]
 
-## API Routes
+## [API Routes / Handlers]
 
-- [Rule — e.g. Validate and parse request input before
-  any logic runs]
-- [Rule — e.g. Enforce auth and ownership before any mutation]
-- [Rule — e.g. Return consistent, predictable response shapes]
+- [Rule — e.g. Validate input with a schema before any logic runs]
+- [Rule — e.g. Check auth and ownership before any mutation]
+- Response shape: [the one standard shape, shown in a few lines]
+- Errors: [the one error-handling pattern]
+
+## Naming
+
+- Files: [e.g. kebab-case.ts]
+- Components / classes: [e.g. PascalCase]
+- Functions: [e.g. camelCase verbs]
+- Database fields: [e.g. snake_case]
 
 ## Data and Storage
 
 - [Rule — e.g. Metadata belongs in the database]
-- [Rule — e.g. Large generated content belongs in file
-  or blob storage]
-- [Rule — e.g. Do not store large content directly in
-  the database]
+- [Rule — e.g. Large files go to file storage, never the database]
 
 ## File Organization
 
-- `[folder]/` — [What belongs here]
-- `[folder]/` — [What belongs here]
+Must match the boundaries in `architecture.md` exactly.
+
 - `[folder]/` — [What belongs here]
 - `[folder]/` — [What belongs here]

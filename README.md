@@ -17,6 +17,10 @@ had in mind. These skills close the gaps first.
 
 Run step 1 once per project. Repeat steps 2 and 3 for every unit.
 
+Each skill ends by giving you a ready-to-paste prompt for the next step.
+Paste it into a new session: everything the next step needs is in the
+files, so you don't carry a long conversation along.
+
 The entry point tells the agent to read only the context files a task
 needs: the progress tracker and architecture every session, the rest
 when the task touches them. The progress tracker stays short because

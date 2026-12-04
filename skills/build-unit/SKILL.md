@@ -147,6 +147,10 @@ Give the user:
 
 Leave the unit In Progress. It is complete when the user says so.
 
+End the report with a continuation prompt (see "Continuation prompt"
+below) for checking the unit in a new session: correct it if something
+does not match the spec, or close it if it works.
+
 ## Mode 2: Correct
 
 Used when the user reports that something does not match the spec.
@@ -161,7 +165,8 @@ Used when the user reports that something does not match the spec.
 3. If the spec is right, fix only that. Change nothing else.
 4. If the user now wants something different from the spec, update the
    spec first, then change the code to match.
-5. Re-run the checks the fix could affect and report.
+5. Re-run the checks the fix could affect and report, ending with the
+   same continuation prompt as Mode 1.
 
 ## Mode 3: Close
 
@@ -184,6 +189,31 @@ Used when the user confirms the unit works.
 5. Commit the work with a message naming the unit. Ask whether to merge
    the branch into the main branch. Push or open a pull request only
    when the user asks.
-6. Tell the user the next step: `spec-unit` for the next unit.
+6. Tell the user the next step and give a continuation prompt for
+   `spec-unit` on the next unit. If this was the last unit in the build
+   plan, say so and skip the prompt.
 
 Do not start the next unit in the same turn.
+
+## Continuation prompt
+
+Every mode ends with a prompt the user can paste into a new session, so
+the build can continue without this conversation. Put it in its own
+fenced block and keep it under eight lines, with no secrets or personal
+details:
+
+```
+Continue building [project name] in this folder.
+Use the [skill] skill[ (/skill in Claude Code)] to [action].
+Start by reading [CLAUDE.md or AGENTS.md] and context/progress-tracker.md.
+[Only if needed: anything a fresh session must know that is not in the
+files.]
+```
+
+| After | Skill | Action |
+| ----- | ----- | ------ |
+| Implement or correct | `build-unit` | "check Unit NN: [name]. I will report whether it works or what does not match context/specs/NN-unit-name.md." |
+| Close | `spec-unit` | "write the spec for Unit NN: [next unit name]." |
+
+Recommend a new session after closing a unit: the next unit needs the
+files, not this conversation.

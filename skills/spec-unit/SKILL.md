@@ -195,5 +195,20 @@ Show a short summary of the spec and its path. In
 `context/progress-tracker.md`, set Next Up to "Unit NN: [name], spec
 written", and record any decisions from Step 4 that affect later units.
 
-Then stop. The next step is `build-unit`, which the user starts after
-reading the spec.
+Then give a continuation prompt the user can paste into a new session
+to build the unit, in its own fenced block. It must work with no memory
+of this conversation:
+
+```
+Continue building [project name] in this folder.
+Use the build-unit skill (/build-unit in Claude Code) to implement
+Unit NN: [name], specified in context/specs/NN-unit-name.md.
+Start by reading [CLAUDE.md or AGENTS.md] and context/progress-tracker.md.
+[Only if needed: anything a fresh session must know that is not in the
+files, such as a manual step the user still has to do first.]
+```
+
+Keep it under eight lines, with no secrets or personal details.
+Recommend a new session when this one has grown long.
+
+Then stop. The user starts `build-unit` after reading the spec.

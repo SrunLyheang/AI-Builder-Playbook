@@ -53,3 +53,7 @@ a skill's `description`.
 - build-unit reads the build plan before checking dependencies.
 - build-unit's close mode moves detail to `context/log.md` and keeps the
   tracker short.
+- Every skill ends with a continuation prompt in a fenced block that
+  names the next skill, the unit, and the files to read, and works in a
+  fresh session (paste it into one to check).
+- plan-app gives a resume prompt when the user stops mid-interview.

@@ -60,6 +60,10 @@ questions), nothing gets built during it, progress is saved so they can
 stop and resume, and at any topic they can say "go with your
 recommendations" to speed up.
 
+If the user wants to stop before planning is finished, save the current
+topic to `context/planning-notes.md` and give them a continuation prompt
+(see "Continuation prompt" at the end) that resumes `plan-app`.
+
 ## Step 1: The interview
 
 Read `references/interview-guide.md` now. It holds the topic order, what
@@ -256,5 +260,28 @@ unresolved, and the next step, which is `spec-unit` for unit 01 and then
 `build-unit`. `context/planning-notes.md` stays as the raw decision log;
 the entry point does not load it by default.
 
+Then give the continuation prompt for `spec-unit` on unit 01, and
+recommend running it in a new session: the planning conversation is
+long, and everything the next step needs is now in the files.
+
 Do not start a spec or code in the same turn. Planning ends here so the
 user can review the files with a clear head.
+
+## Continuation prompt
+
+Whenever this skill stops (planning finished, or the user pauses), end
+with a prompt the user can paste into a new session. It must work with
+no memory of this conversation. Put it in its own fenced block:
+
+```
+Continue building [project name] in this folder.
+Use the [skill] skill[ (/skill in Claude Code)] to [action: e.g. write
+the spec for Unit 01: Project setup and sign-in].
+Start by reading [CLAUDE.md or AGENTS.md] and context/progress-tracker.md.
+[Only if needed: one or two lines a fresh session must know that are
+not in the files, such as an open question to raise first.]
+```
+
+Keep it under eight lines. No secrets, API keys, or personal details.
+When resuming an unfinished interview, the action is "resume planning;
+the progress so far is in context/planning-notes.md".

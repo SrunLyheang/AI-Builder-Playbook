@@ -32,8 +32,8 @@ error handling.]
 
 ## Verify when done
 
-- [ ] [Specific, checkable condition]
-- [ ] [Specific, checkable condition]
+- [ ] When [trigger], [observable result]
+- [ ] When [failure or empty case], [observable result]
 - [ ] No console or runtime errors
 - [ ] `[type check command]` passes
 - [ ] `[lint command]` passes

@@ -66,10 +66,10 @@ OAuth app.
 
 ## Verify when done
 
-- [ ] Visiting `/` signed out redirects to `/sign-in`
-- [ ] Signing in with GitHub lands on `/` showing the avatar and empty state
-- [ ] "Sign out" returns to `/sign-in`
-- [ ] Denying access on GitHub shows the error line
+- [ ] When a signed-out user opens `/`, they are redirected to `/sign-in`
+- [ ] When sign-in with GitHub succeeds, `/` shows the avatar and the empty state
+- [ ] When the user picks "Sign out", they land on `/sign-in`
+- [ ] When the user denies access on GitHub, the error line appears under the button
 - [ ] No raw hex values in `components/` or `app/` outside `globals.css`
 - [ ] No console or runtime errors
 - [ ] `npm run typecheck` passes

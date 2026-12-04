@@ -106,7 +106,23 @@ spec wrong and move the build away from the plan. Instead:
    from later units, or add anything in the spec's Out of Scope. If
    something outside the unit looks wrong, note it for the user and leave
    it alone.
-6. **Verify**, then **report** (see below).
+6. **Review against the spec**, then **verify** and **report** (see
+   below).
+
+### Review against the spec
+
+Before running checks, read the spec once more and compare it with the
+diff of this unit, section by section:
+
+- Every Implementation item exists, at the path the spec names.
+- Every state in the Design section (empty, loading, error) is handled.
+- Nothing in the diff is outside the spec: no extra files, features, or
+  refactors, nothing from Out of Scope, no protected file touched.
+- No invariant in `architecture.md` is broken (for example, a query
+  without the ownership filter, a component with a raw color value).
+
+Fix what fails before verifying. This catches drift that passing
+commands do not.
 
 ### When the spec has a gap
 
@@ -131,9 +147,9 @@ Go through the spec's "Verify when done" list one item at a time.
   needs a real account or device), say so plainly and list it for the
   user to check by hand.
 
-Also confirm no invariant in `architecture.md` was violated. If a check
-fails, fix the cause and run the checks again. If it cannot be fixed
-within the unit's scope, stop and explain.
+If a check fails, fix the cause, repeat the review for what changed,
+and run the checks again. If it cannot be fixed within the unit's
+scope, stop and explain.
 
 ### Report
 

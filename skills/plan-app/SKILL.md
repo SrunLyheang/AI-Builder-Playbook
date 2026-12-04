@@ -45,6 +45,11 @@ Look at the working directory before asking anything.
     context file that is missing or still has placeholders.
   - `complete`: planning is finished. Ask whether the user wants to
     revise the plan or is looking for `spec-unit`.
+- **`context/` exists without planning notes** (written by hand or by an
+  older version of this skill): read the context files and the build
+  plan. If they are complete, treat planning as finished, as above.
+  Otherwise list what is missing or still a placeholder, and interview
+  only on those gaps.
 - **Existing code but no `context/`:** read the manifest, folder layout,
   and README. Do not ask what the code already answers (stack, folders,
   auth library). State what you found and interview only on the gaps.
@@ -198,6 +203,24 @@ command, path, and library name that came from a template against this
 project. If a section cannot be filled because the decision was never
 made, ask now or add it to Open Questions in the progress tracker and
 write "Undecided, see progress tracker" in the section.
+
+### Consistency pass
+
+Before showing the last batch of files, read them together once and fix
+any mismatch:
+
+- The same thing has the same name in every file ("workspace" is never
+  also "project").
+- Folders in `code-standards.md` match the boundaries in
+  `architecture.md` exactly.
+- Every v1 feature in `project-overview.md` is reachable from the core
+  flow, and nothing in Out of Scope appears anywhere as planned work.
+- Every token, component library, and command named in one file exists
+  in the file that owns it.
+- Every invariant can be checked against the stack and folders as
+  written.
+
+Mention any fix in the summary so the user sees what changed.
 
 ### The entry-point file
 

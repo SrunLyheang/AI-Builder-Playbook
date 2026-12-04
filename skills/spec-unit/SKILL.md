@@ -147,6 +147,10 @@ Ask about them in small batches, applying the answer rule. Do not ask
 about anything the context files already settle; quote the file
 instead.
 
+If there are no gaps (common for small units where the build plan and
+context files settle everything), say so in one line and go straight to
+Step 5. Do not invent questions to fill the step.
+
 If the unit turns out to cross a system boundary or to be too big for
 one session, propose a split and update the build plan once the user
 agrees.
@@ -171,9 +175,15 @@ two-digit number in the build plan, using `assets/spec-template.md`.
   agent would be tempted to add now.
 - **Dependencies:** each package first needed in this unit, with its
   reason, or "None."
-- **Verify when done:** checkable conditions covering each behavior in
-  the spec, plus the project's verify commands from
+- **Verify when done:** one checkable condition per behavior in the
+  spec, written as a trigger and a result: "When a signed-out user opens
+  /, they are redirected to /sign-in", not "Auth works". Cover the
+  failure and empty cases the Design and Implementation sections
+  describe. Then the project's verify commands from
   `ai-workflow-rules.md`, written out in full.
+- **Tests:** if `ai-workflow-rules.md` or `code-standards.md` expects
+  automated tests, list the test files to add under Implementation and
+  name what each covers. If the project has no tests in v1, add none.
 
 ## Step 6: Check it
 

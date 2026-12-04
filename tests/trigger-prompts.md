@@ -57,3 +57,11 @@ a skill's `description`.
   names the next skill, the unit, and the files to read, and works in a
   fresh session (paste it into one to check).
 - plan-app gives a resume prompt when the user stops mid-interview.
+- plan-app's consistency pass catches a planted mismatch (for example a
+  folder in code-standards.md that architecture.md does not define).
+- plan-app treats a hand-written `context/` with no planning notes as
+  finished when the files and build plan are complete.
+- spec-unit skips questions for a unit with no gaps instead of inventing
+  them; its checklist items read "When ..., ...".
+- build-unit's review catches a planted out-of-scope change before the
+  report.

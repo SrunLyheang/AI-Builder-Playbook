@@ -126,7 +126,8 @@ moves to `context/log.md` when each unit is closed.
 **At the end of planning it should hold**
 
 - Current phase: Planning complete, build not started
-- Next up: unit 01 from the build plan
+- Next up: Unit 01 and its name, spelled as in the build plan
+- Needs spec: empty
 - Open questions: everything left undecided, each with its working
   assumption
 - Architecture decisions: each significant choice with the reason, and
@@ -145,6 +146,7 @@ read for which kind of task, so a session loads only what it needs: the
 progress tracker and architecture always, the rest when the task touches
 them.
 
-Keep it short and keep the template's tiers. List only files that exist.
+Keep it short and keep the template's tiers. List only context files
+that exist; the build plan line is always included.
 If the file already exists, append this section and leave the rest
 untouched.

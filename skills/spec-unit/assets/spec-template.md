@@ -37,4 +37,5 @@ error handling.]
 - [ ] No console or runtime errors
 - [ ] `[type check command]` passes
 - [ ] `[lint command]` passes
+- [ ] `[test command]` passes (omit when Test is "none" in ai-workflow-rules.md)
 - [ ] `[build command]` passes

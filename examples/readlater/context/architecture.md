@@ -6,7 +6,7 @@
 | ---------- | ---------------------------------- | ---- |
 | Framework  | Next.js 15 (App Router), TypeScript | Pages, server actions, route handlers |
 | UI         | Tailwind CSS 4 + shadcn/ui         | Styling and base components |
-| Auth       | Auth.js with GitHub provider       | Sign-in and session |
+| Auth       | Auth.js v5 with GitHub provider    | Sign-in and JWT session (no database adapter) |
 | Database   | Postgres on Neon (free tier)       | Users, links, tags |
 | ORM        | Drizzle ORM                        | Schema, migrations, queries |
 | Hosting    | Vercel (hobby tier)                | Deploys from the main branch |
@@ -22,12 +22,15 @@
   then call `lib/db/`.
 - `lib/fetch-title.ts` — the only code that makes outbound HTTP
   requests to saved URLs.
+- `auth.ts` and `middleware.ts` (project root) — Auth.js configuration
+  and route protection only. No data access.
 
 ## Storage Model
 
-- **Postgres:** users (from Auth.js), links (url, title, read_at,
-  created_at, user_id), tags (name, user_id), link_tags (link_id,
-  tag_id). Unique (user_id, url).
+- **Postgres:** links (url, title, read_at, created_at, user_id), tags
+  (name, user_id), link_tags (link_id, tag_id). Unique (user_id, url).
+  There is no users table: `user_id` is the GitHub account id from the
+  Auth.js session, stored as text.
 - **No file storage.** Nothing but text is stored.
 
 ## Auth and Access Model

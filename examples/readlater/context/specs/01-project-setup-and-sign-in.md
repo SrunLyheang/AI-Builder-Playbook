@@ -2,9 +2,10 @@
 
 ## Goal
 
-Create the Next.js app with Tailwind, shadcn/ui, and the color tokens,
-where every page except `/sign-in` requires a session and `/sign-in`
-signs in with GitHub through Auth.js.
+Create the git repository and a Next.js 15 app with Tailwind,
+shadcn/ui, and the color tokens, where every page except `/sign-in`
+requires a session and `/sign-in` signs in with GitHub through Auth.js
+v5.
 
 ## Design
 
@@ -22,6 +23,13 @@ signs in with GitHub through Auth.js.
 
 ## Implementation
 
+### Setup
+
+Run `git init`. Scaffold with `npx create-next-app@15` (TypeScript, App
+Router, Tailwind, ESLint, no `src/` folder), add `typecheck`
+(`tsc --noEmit`) to the package scripts, initialize shadcn/ui, and make
+a first commit before the unit's own work.
+
 ### Tokens
 
 `app/globals.css`: every token from `ui-context.md` as a CSS custom
@@ -30,10 +38,17 @@ and `text-muted` exist.
 
 ### Auth
 
-`auth.ts` at the root: Auth.js with the GitHub provider, reading
-`AUTH_GITHUB_ID` and `AUTH_GITHUB_SECRET` from the environment. Export
-`auth`, `signIn`, `signOut`. `middleware.ts` redirects any request
-without a session to `/sign-in`, except `/sign-in` and `/api/auth/*`.
+`auth.ts` at the root: Auth.js v5 with the GitHub provider, reading
+`AUTH_GITHUB_ID` and `AUTH_GITHUB_SECRET` from the environment, JWT
+sessions, and `pages: { signIn: "/sign-in", error: "/sign-in" }` so
+failures return to the sign-in page with `?error=`. The session exposes
+the GitHub account id as `session.user.id`. Export `auth`, `signIn`,
+`signOut`.
+
+`middleware.ts` redirects any request without a session to `/sign-in`.
+Its `matcher` excludes `/sign-in`, `/api/auth/*`, `/_next/static/*`,
+`/_next/image/*`, and `/favicon.ico`, so the sign-in page loads its
+styles and scripts.
 
 ### Pages
 
@@ -59,14 +74,19 @@ OAuth app.
 
 ## Dependencies
 
-- next-auth — GitHub sign-in and sessions
-- tailwindcss — styling
+- Next.js 15 scaffold via create-next-app (next, react, typescript,
+  tailwindcss, eslint) — the app itself
+- next-auth v5 — GitHub sign-in and sessions. v5 may be published under
+  a pre-release tag; install the current v5 release and record the exact
+  version in the log
 - shadcn/ui (button, dropdown-menu, avatar) — base components
 - lucide-react — icons
 
 ## Verify when done
 
+- [ ] The project is a git repository with a first commit
 - [ ] When a signed-out user opens `/`, they are redirected to `/sign-in`
+- [ ] When `/sign-in` loads, its styles apply (no unstyled page)
 - [ ] When sign-in with GitHub succeeds, `/` shows the avatar and the empty state
 - [ ] When the user picks "Sign out", they land on `/sign-in`
 - [ ] When the user denies access on GitHub, the error line appears under the button

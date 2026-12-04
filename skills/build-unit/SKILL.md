@@ -1,6 +1,6 @@
 ---
 name: build-unit
-description: Implement one unit of a planned build exactly as its spec in context/specs/ says, verify it against the spec's checklist, and update the progress tracker. Use when the user asks to build, correct, or close out a specified unit ("build unit 3", "build the next unit", "unit 3 doesn't match the spec", "unit 3 works, close it out"), or asks for extra changes while such a unit is in progress. Needs a spec written by spec-unit; if none exists, run that first.
+description: Implement one unit of a planned build exactly as its spec in context/specs/ says, verify it against the spec's checklist, and update the progress tracker. Use when the user asks to build, correct, or close out a specified unit ("build unit 3", "build the next unit", "unit 3 doesn't match the spec", "unit 3 works, close it out"), or asks for changes to the unit currently being built. Needs a spec written by spec-unit; if none exists, run that first. New features for the build plan belong to spec-unit.
 ---
 
 # Build Unit
@@ -18,8 +18,10 @@ implement, correct, or close.
 
 ## Before anything: load context
 
-If the user did not name a unit, use the one under Next Up or In
-Progress in `context/progress-tracker.md` and confirm it.
+If the user did not name a unit, use the one under In Progress in
+`context/progress-tracker.md`; if none, the one under Next Up. In
+Progress wins when they differ. Confirm it with the user. The unit's
+spec is `context/specs/NN-*.md`.
 
 Read, in this order:
 
@@ -30,6 +32,8 @@ Read, in this order:
 5. `context/code-standards.md`
 6. `context/ai-workflow-rules.md` (protected files, verify commands)
 7. `context/ui-context.md`, only if the spec's Design section has UI
+8. Any extra context file the entry point (`CLAUDE.md` or `AGENTS.md`)
+   lists that this unit touches, such as `data-model.md`
 
 Read `context/project-overview.md` only when a request outside the unit
 or a scope question comes up. Do not read `context/planning-notes.md`
@@ -47,9 +51,8 @@ Stop and tell the user if:
   reports, and the recap. Drop articles, filler, pleasantries, and
   hedging. Fragments are fine; `→` for "leads to". Keep exact: paths,
   commands, names, numbers, code. Never drop a fact to save a word.
-  Example: "Wrote `architecture.md`. Locks: Next.js + Postgres, 5
-  folders, 5 invariants. Changed: `lib/api` → `lib/actions` to match
-  standards."
+  Example: "`save-link.ts` done. Typecheck pass. Lint: 1 unused import →
+  fixed. Next: field component."
 - **Plain voice** (full, friendly sentences) for questions, pushback,
   option comparisons, recommendations, and anything the user must
   decide. A terse question gets a vague answer.
@@ -97,18 +100,20 @@ spec wrong and move the build away from the plan. Instead:
 5. **Route the decision. The user decides.**
    - Belongs to this unit's visible result and boundary: update the spec
      first (implementation, out of scope, checklist), then build it.
-   - A separate piece of work: log it under Future Ideas in the progress
-     tracker now, finish the current unit as specified, then run
-     `spec-unit` to add it to the build plan.
+   - A separate piece of work, wanted now: add it under Needs Spec in
+     the progress tracker ("[feature] — approved during Unit NN, reason"),
+     finish the current unit as specified, then run `spec-unit`, which
+     offers it before the next planned unit.
    - Later or dropped: record it under Future Ideas, or in Out of Scope
      in `project-overview.md`, with the reason.
 
 ## Mode 1: Implement
 
-1. **Mark it in progress.** Move the unit to In Progress in the
-   progress tracker.
-2. **Branch, if the project uses git.** Follow the branch convention in
-   the context files; otherwise create `feat/NN-unit-name` from the main
+1. **Mark it in progress.** Move the unit from Next Up to In Progress in
+   the progress tracker, and set Current Phase to "Building".
+2. **Branch, if the project uses git** (see Git in
+   `ai-workflow-rules.md`). Follow the branch convention there;
+   otherwise create `feat/NN-unit-name` from the main
    branch. If the previous unit's branch is not merged into the main
    branch, tell the user and ask whether to merge it first or branch from
    it. If the working tree has uncommitted changes that are not part of
@@ -122,8 +127,8 @@ spec wrong and move the build away from the plan. Instead:
    from later units, or add anything in the spec's Out of Scope. If
    something outside the unit looks wrong, note it for the user and leave
    it alone.
-6. **Review against the spec**, then **verify** and **report** (see
-   below).
+6. **Review against the spec**, **verify**, **record the state**, and
+   **report** (see below).
 
 ### Review against the spec
 
@@ -167,6 +172,17 @@ If a check fails, fix the cause, repeat the review for what changed,
 and run the checks again. If it cannot be fixed within the unit's
 scope, stop and explain.
 
+### Record the state
+
+The next step usually happens in a new session, so the results must be
+on disk, not only in chat:
+
+- In the spec, tick each item that passed (`- [x]`) and leave items that
+  need the user unticked, ending with "(needs you)".
+- In the tracker, replace the unit's In Progress line with "Unit NN:
+  [name] — built; files: [list]; waiting on your checks: [list, or
+  none]".
+
 ### Report
 
 Report as a recap in the status voice: the win first, the user's next
@@ -202,7 +218,8 @@ Used when the user reports that something does not match the spec.
 
 1. If the unit is already Completed, move it back to In Progress in the
    progress tracker; it is closed again with Mode 3 when the fix is
-   confirmed.
+   confirmed. If the project uses git and the unit's branch was merged,
+   work on a new `fix/NN-unit-name` branch from the main branch.
 2. Restate the mismatch: what the spec says, what was built. If the
    report is vague ("it looks wrong"), apply the answer rule first. If
    what the user wants was never in the spec, treat it as a request
@@ -210,34 +227,39 @@ Used when the user reports that something does not match the spec.
 3. If the spec is right, fix only that. Change nothing else.
 4. If the user now wants something different from the spec, update the
    spec first, then change the code to match.
-5. Re-run the checks the fix could affect and report, ending with the
-   same continuation prompt as Mode 1.
+5. Re-run the checks the fix could affect, record the state as in Mode
+   1, and report, ending with the same continuation prompt as Mode 1.
 
 ## Mode 3: Close
 
 Used when the user confirms the unit works.
 
-1. Confirm every checklist item has passed, including the ones the user
-   checked by hand. If any is still open, ask about it.
+1. Read the unit's In Progress line in the tracker and the ticks in its
+   spec. Confirm each item marked "(needs you)" with the user, and tick
+   it once confirmed. If any is still open, ask about it.
 2. Append an entry for the unit to `context/log.md` (create it if
    needed): date, files created or changed, decisions made during the
    unit with their reasons, spec gaps resolved, and anything noticed
-   outside scope.
-3. Update `context/progress-tracker.md`: one line for the unit under
-   Completed, Next Up set to the next unit in the build plan, any
-   architecture decision that later units must respect (with its reason),
-   and session notes a fresh session would need. Remove notes that no
-   longer apply, so the tracker stays under about 80 lines.
+   outside scope. When re-closing after a correction, add a "Correction
+   (date): ..." line under the unit's existing entry instead.
+3. Update `context/progress-tracker.md`: replace the In Progress line
+   with one line under Completed; set Next Up to the next row in the
+   build plan that is not Completed; add any architecture decision later
+   units must respect (with its reason) and session notes a fresh
+   session would need. If it was the last unit, set Current Phase to
+   "Complete". Remove notes that no longer apply, so the tracker stays
+   under about 80 lines.
 4. If the implementation changed anything documented in a context file
    (a boundary, a storage decision, a convention, the scope), update
    that file now.
-5. Commit the work with a message naming the unit. Ask whether to merge
-   the branch into the main branch. Push or open a pull request only
-   when the user asks.
+5. If the project uses git, commit the work with a message naming the
+   unit and ask whether to merge the branch into the main branch. Push
+   or open a pull request only when the user asks.
 6. Give a recap in the status voice (unit closed, units done out of
-   total, next unit, branch merged or not, one next action), then a
-   continuation prompt for `spec-unit` on the next unit. If this was the
-   last unit in the build plan, say so and skip the prompt.
+   total, next unit, anything waiting under Needs Spec, branch merged or
+   not, one next action), then a continuation prompt for `spec-unit` on
+   the next unit. If this was the last unit and Needs Spec is empty, say
+   the build is complete and skip the prompt.
 
 Do not start the next unit in the same turn.
 

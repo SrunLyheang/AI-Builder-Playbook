@@ -208,7 +208,9 @@ an agent must not touch.
 - Which files or folders are off limits to the agent (generated
   components, migrations, vendored code)?
 - Which commands verify a change (build, lint, type check, test)?
-- How do you use git: a branch per unit, commit messages, who pushes?
+- Will the project use git? If so: does a repository exist yet, a branch
+  per unit, commit messages, who pushes? (No repository yet means unit 01
+  runs `git init`.)
 
 Aim for at least four invariants. A good invariant is a rule whose
 violation is visible in a code review, written as a statement, not a

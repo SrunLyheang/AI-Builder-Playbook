@@ -17,7 +17,7 @@ Status: complete
 - Never: sharing, reader view. Later: browser extension, Pocket import.
 
 ## Data
-- links, tags, link_tags; unique (user_id, url).
+- links, tags, link_tags; unique (user_id, url). No users table: user_id = GitHub id from session.
 
 ## Auth
 - GitHub only; every record owned by one user.
@@ -32,7 +32,7 @@ Status: complete
 - Dark only, single column, warm amber accent.
 
 ## Process
-- npm run typecheck / lint / build. Branch per unit, merge on close.
+- npm run typecheck / lint / build. Git: no repo yet → unit 01 runs git init. Branch per unit, merge on close.
 
 ## Open questions
 - Hide old read links? Assumption: no.

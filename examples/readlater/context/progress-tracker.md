@@ -2,15 +2,11 @@
 
 Read at the start of every session, so keep it under about 80 lines.
 When a unit is closed, move its detail to `context/log.md` and leave one
-line under Completed.
+line under Completed. Write unit names exactly as in the build plan.
 
 ## Current Phase
 
 - Planning complete, build not started
-
-## Current Goal
-
-- Unit 01: project setup and sign-in
 
 ## Completed
 
@@ -23,6 +19,10 @@ line under Completed.
 ## Next Up
 
 - Unit 01: Project setup and GitHub sign-in, spec written
+
+## Needs Spec
+
+- None yet.
 
 ## Open Questions
 

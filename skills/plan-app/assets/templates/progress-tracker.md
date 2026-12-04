@@ -2,15 +2,11 @@
 
 Read at the start of every session, so keep it under about 80 lines.
 When a unit is closed, move its detail to `context/log.md` and leave one
-line under Completed.
+line under Completed. Write unit names exactly as in the build plan.
 
 ## Current Phase
 
-- [e.g. Planning complete, build not started / Building / Complete]
-
-## Current Goal
-
-- [What is being built right now]
+- [Planning complete, build not started / Building / Complete]
 
 ## Completed
 
@@ -19,10 +15,18 @@ line under Completed.
 ## In Progress
 
 - None yet.
+  <!-- While built but not closed: Unit NN: name — built; files: ...;
+  waiting on your checks: ... -->
 
 ## Next Up
 
-- [First unit to build, e.g. Unit 01: Auth pages]
+- [Unit 01: name from the build plan]
+
+## Needs Spec
+
+- None yet.
+  <!-- Features approved during the build that need a unit:
+  [feature] — approved during Unit NN, reason -->
 
 ## Open Questions
 

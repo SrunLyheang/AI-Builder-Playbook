@@ -46,3 +46,5 @@
 - `components/` — UI components; `components/ui/` for shadcn
 - `lib/db/` — schema and queries
 - `lib/actions/` — server actions
+- `lib/fetch-title.ts` — outbound title fetching
+- `auth.ts`, `middleware.ts` (root) — auth config and route protection

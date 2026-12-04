@@ -18,7 +18,7 @@ a skill's `description`.
 | Any | Write a Python script that renames all .jpg files in a folder. | none |
 | Existing code, no `context/` | Fix the typo in the navbar. | none |
 | Any | Write a CLAUDE.md for this repo. | none (Claude Code's `/init` covers this) |
-| `context/` complete | Plan the next feature. | spec-unit, not plan-app |
+| Build plan exists | Plan the next feature. | spec-unit, not plan-app |
 
 ## spec-unit
 
@@ -40,6 +40,7 @@ a skill's `description`.
 | Unit 03 in progress | The sidebar doesn't collapse like the spec says. | build-unit (correct) |
 | Unit 03 in progress | Unit 3 works, close it out. | build-unit (close) |
 | Unit 03 in progress | Also add a search box to the sidebar. | build-unit (request outside the unit) |
+| Unit 03 in progress | Add CSV export to the build plan. | spec-unit (new feature for the plan) |
 | No spec for unit 05 | Build unit 5. | build-unit stops and points to spec-unit |
 | Project without `context/` | Add a search box to the sidebar. | none |
 
@@ -67,5 +68,14 @@ a skill's `description`.
   lines, under about 15 lines, in terse status voice; then the prompt.
 - Questions, pushback, and option comparisons stay in full sentences;
   context files and specs stay full prose, never caveman.
+- plan-app writes the build plan before the tracker and entry point, and
+  the entry point always lists `context/specs/00-build-plan.md`.
+- plan-app resumes from `Status: build plan` mid-Step 3.
+- After build-unit implements, a fresh session can close the unit using
+  only the spec's ticks and the tracker's In Progress line.
+- Adding or splitting a unit never renumbers an existing spec.
+- A feature approved mid-build appears under Needs Spec and spec-unit
+  offers it before the next planned unit.
+- build-unit skips commit and merge in a project without git.
 - build-unit's review catches a planted out-of-scope change before the
   report.

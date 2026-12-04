@@ -1,6 +1,6 @@
 ---
 name: spec-unit
-description: Write the spec for one unit of a planned build. Reads the context files and build plan, asks about anything unit-specific that is still undecided, and writes context/specs/NN-unit-name.md (goal, design, implementation, out of scope, dependencies, verification checklist). Use when the user asks to spec a unit ("write the spec for unit 3", "spec the next unit", "what unit is next") or to add a new feature to a project that already has context/specs/00-build-plan.md. Writes no code; run it before build-unit.
+description: Write the spec for one unit of a planned build. Reads the context files and build plan, asks about anything unit-specific that is still undecided, and writes context/specs/NN-unit-name.md (goal, design, implementation, out of scope, dependencies, verification checklist). Use when the user asks to spec a unit ("write the spec for unit 3", "spec the next unit", "what unit is next", "plan the next feature") or to add a new feature to the build plan, in a project that already has context/specs/00-build-plan.md. Writes no code; run it before build-unit. Changes to a unit that is being built belong to build-unit.
 ---
 
 # Spec Unit
@@ -34,9 +34,8 @@ specifies one unit, `build-unit` implements it.
   reports, and the recap. Drop articles, filler, pleasantries, and
   hedging. Fragments are fine; `→` for "leads to". Keep exact: paths,
   commands, names, numbers, code. Never drop a fact to save a word.
-  Example: "Wrote `architecture.md`. Locks: Next.js + Postgres, 5
-  folders, 5 invariants. Changed: `lib/api` → `lib/actions` to match
-  standards."
+  Example: "Unit 04 draft: 3 files, 7 checks. Gap: duplicate URL →
+  error or open existing? Asking."
 - **Plain voice** (full, friendly sentences) for questions, pushback,
   option comparisons, recommendations, and anything the user must
   decide. A terse question gets a vague answer.
@@ -79,14 +78,21 @@ Read, in this order:
 8. Any extra context file the entry point (`CLAUDE.md` or `AGENTS.md`)
    lists that this unit touches, such as `data-model.md`
 
-Do not read `context/planning-notes.md` or `context/log.md` unless a
-question needs the history behind a decision.
+Do not read `context/planning-notes.md` unless a question needs the
+history behind a decision. From `context/log.md`, read only the entries
+for the units this one depends on (Step 3).
 
 ## Step 2: Pick the unit
 
 - If the user named a unit, use it.
-- Otherwise take the first unit in the build plan that the progress
-  tracker does not show as Completed, and confirm it with the user.
+- Otherwise, if the tracker's Needs Spec section lists a feature
+  approved during the build, offer it first: it gets a unit (Step 4 of
+  "Features outside the plan") before the next planned unit.
+- Otherwise take the first row of the build plan's Units table that the
+  progress tracker does not show as Completed, and confirm it with the
+  user. Row order, not the unit number, sets build order.
+- If a unit is In Progress (built, not closed), say so and ask whether
+  to close it with `build-unit` first.
 - Every unit it depends on must be Completed. If one is not, say so and
   ask whether to spec that one instead.
 - If a spec file for the unit exists, ask whether to revise it or go
@@ -135,8 +141,10 @@ not quietly add either; each one has to earn its place.
 
 4. **Record the decision.**
    - **Build now:** update scope in `project-overview.md` if it changed,
-     add the feature to the build plan as one or more units in the right
-     position with dependencies, then spec the right unit. Extra
+     add the feature to the build plan as one or more units: rows in the
+     right position with dependencies, each with the next free number
+     (never renumber a unit that has a spec or is Completed). Remove it
+     from Needs Spec in the tracker, then spec the right unit. Extra
      behavior joins the current unit only if it belongs to the same
      visible result and the same boundary.
    - **Later:** add it under Future Ideas in the progress tracker with
@@ -149,8 +157,9 @@ not quietly add either; each one has to earn its place.
 Read the code this unit will touch or build on: files from earlier
 units, existing components, routes, schema. The spec must name real
 paths and real function or component names, and reuse what is there.
-Skim the specs of the units it depends on for the paths and names they
-actually delivered.
+For the units it depends on, read their entries in `context/log.md`:
+they record the files actually created and decisions made during the
+build, which may differ from the spec.
 
 ## Step 4: Close the gaps
 
@@ -169,12 +178,16 @@ Step 5. Do not invent questions to fill the step.
 
 If the unit turns out to cross a system boundary or to be too big for
 one session, propose a split and update the build plan once the user
-agrees.
+agrees. The parts keep the number with a suffix (`04a`, `04b`); nothing
+else is renumbered.
 
 ## Step 5: Write the spec
 
-Save to `context/specs/NN-kebab-case-name.md`, where NN is the unit's
-two-digit number in the build plan, using `assets/spec-template.md`.
+Save to `context/specs/NN-kebab-case-name.md`, using
+`assets/spec-template.md`. NN is the unit's number in the build plan
+(two digits, plus any suffix); the name is the build plan's unit name in
+kebab-case, shortened if long. Other skills find the spec by
+`context/specs/NN-*.md`, so never create two files with the same NN.
 
 - **Goal:** one or two sentences naming the concrete output. Weak:
   "Create the auth pages." Strong: "Create sign-in and sign-up pages
@@ -218,7 +231,8 @@ file, tell the user, and update that file once they agree.
 ## Step 7: Hand off
 
 In `context/progress-tracker.md`, set Next Up to "Unit NN: [name], spec
-written", and record any decisions from Step 4 that affect later units.
+written", with the name spelled exactly as in the build plan, and record
+any decisions from Step 4 that affect later units.
 
 Then give a recap of what the spec consists of, in the status voice:
 the win first, one next action, then one numbered line per spec

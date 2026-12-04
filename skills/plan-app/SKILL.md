@@ -58,9 +58,14 @@ Look at the working directory before asking anything.
   - `interviewing`: an earlier session was interrupted. Summarize what is
     decided and resume at the first unsettled topic.
   - `writing files`: the interview is done. Resume Step 2 with the first
-    context file that is missing or still has placeholders.
+    context file that is missing or still has placeholders, then carry on
+    through Steps 3 and 4.
+  - `build plan`: the context files are written. Resume Step 3: read the
+    build plan if it exists, continue agreeing it with the user, then do
+    Step 4.
   - `complete`: planning is finished. Ask whether the user wants to
-    revise the plan or is looking for `spec-unit`.
+    revise the plan (see "Revising a finished plan") or is looking for
+    `spec-unit`.
 - **`context/` exists without planning notes** (written by hand or by an
   older version of this skill): read the context files and the build
   plan. If they are complete, treat planning as finished, as above.
@@ -71,18 +76,23 @@ Look at the working directory before asking anything.
   auth library). State what you found and interview only on the gaps.
 - **Empty project:** start fresh.
 
-Then, in one batch, ask the user to describe the idea in two or three
-sentences and how much experience they have building apps. Use the
-second answer to calibrate: explain a term in one line when the user is
-new to it, skip it when they clearly know it.
+When starting fresh (empty project, or code without `context/`), open
+with one batch: ask the user to describe the idea in two or three
+sentences, and how much experience they have building apps. This opener
+is the one allowed exception to asking open-ended questions alone; the
+experience question is quick. Use the second answer to calibrate:
+explain a term in one line when the user is new to it, skip it when they
+clearly know it. When resuming, skip the opener.
 
 Tell the user up front: this takes a while (usually 10 to 20 rounds of
 questions), nothing gets built during it, progress is saved so they can
 stop and resume, and at any topic they can say "go with your
 recommendations" to speed up.
 
-If the user wants to stop before planning is finished, save the current
-topic to `context/planning-notes.md` and give them a continuation prompt
+If the user wants to stop before planning is finished, append the
+answers given so far in the current topic to `context/planning-notes.md`
+under its heading marked "(in progress)"; on resume, start from those
+answers. Then give them a recap and a continuation prompt
 (see "Continuation prompt" at the end) that resumes `plan-app`.
 
 ## Step 1: The interview
@@ -204,9 +214,12 @@ Write into `context/`, in this order:
 2. `architecture.md`, then the same summary and corrections. These two
    get individual review because every later file and spec builds on
    them.
-3. `ui-context.md`, `code-standards.md`, `ai-workflow-rules.md`,
-   `progress-tracker.md`, then one message with two or three status-voice
-   lines per file and a single request for corrections.
+3. `ui-context.md`, `code-standards.md`, `ai-workflow-rules.md`, then
+   one message with two or three status-voice lines per file and a single
+   request for corrections.
+
+The progress tracker and entry point are written in Step 4, after the
+build plan exists.
 
 Adjust the set to the project. A weekend project may fold code standards
 into the workflow rules; a large one may add `data-model.md` or
@@ -217,7 +230,8 @@ things stand.
 No placeholder may survive, and no template example either: check every
 command, path, and library name that came from a template against this
 project. If a section cannot be filled because the decision was never
-made, ask now or add it to Open Questions in the progress tracker and
+made, ask now or add it to the "Open questions" list in
+`planning-notes.md` (it moves to the progress tracker in Step 4) and
 write "Undecided, see progress tracker" in the section.
 
 ### Consistency pass
@@ -238,25 +252,20 @@ any mismatch:
 
 Mention any fix in the summary so the user sees what changed.
 
-### The entry-point file
-
-Ask which coding agent the user builds with, then write the entry point
-at the project root from `assets/templates/entry-point.md`:
-
-| Agent | File |
-| ----- | ---- |
-| Claude Code | `CLAUDE.md` |
-| Codex, GitHub Copilot, and most others | `AGENTS.md` |
-| Cursor, Windsurf, others with their own convention | The file that agent reads; check its docs |
-| Several agents, or unsure | `AGENTS.md` with the content, plus a `CLAUDE.md` containing the single line `@AGENTS.md` |
-
-If the file already exists, append the section; never overwrite what is
-there. List only context files that exist.
-
 ## Step 3: The build plan
 
-Break the whole build into units and save the plan as
-`context/specs/00-build-plan.md` from `assets/templates/build-plan.md`.
+Set the status line to `Status: build plan`. Break the whole build into
+units and save the plan as `context/specs/00-build-plan.md` from
+`assets/templates/build-plan.md`.
+
+Unit numbers are permanent IDs: spec files, the tracker, and the log
+refer to them. Number the first plan 01, 02, 03 in build order. Later
+changes never renumber a unit that has a spec or is Completed; a new unit
+takes the next free number (or a suffix such as `04a` when it splits
+`04`), and the order of rows in the Units table sets build order.
+
+If the project uses git and has no repository yet, unit 01 includes
+`git init` and a first commit.
 
 A unit is one scoped, verifiable piece of work that fits in a single
 focused session. "Build the dashboard" is a phase. "Build the project
@@ -286,13 +295,35 @@ Then validate: every dependency exists in an earlier unit (reorder if
 not); merge adjacent units with no standalone result between them; split
 any unit that crosses a boundary or would not fit in one session.
 
-Show the user the ordered list and adjust it with them. Then fill in the
-progress tracker: phase "Planning complete, build not started", Next Up
-unit 01, remaining open questions with their working assumptions, and the
-key decisions with reasons and rejected options under Architecture
-Decisions. Set the planning-notes status line to `Status: complete`.
+Show the user the ordered list and adjust it with them.
 
-## Step 4: Hand off
+## Step 4: Tracker, entry point, hand off
+
+Write `context/progress-tracker.md`: phase "Planning complete, build not
+started", Next Up "Unit 01: [name]", every open question from the
+planning notes with its working assumption, and the key decisions with
+reasons and rejected options under Architecture Decisions. Then write the
+entry point.
+
+### The entry point
+
+Ask which coding agent the user builds with, then write the entry point
+at the project root from `assets/templates/entry-point.md`:
+
+| Agent | File |
+| ----- | ---- |
+| Claude Code | `CLAUDE.md` |
+| Codex, GitHub Copilot, and most others | `AGENTS.md` |
+| Cursor, Windsurf, others with their own convention | The file that agent reads; check its docs |
+| Several agents, or unsure | `AGENTS.md` with the content, plus a `CLAUDE.md` containing the single line `@AGENTS.md` |
+
+If the file already exists, append the section; never overwrite what is
+there. List only context files that exist; the build plan line is always
+included.
+
+Set the planning-notes status line to `Status: complete`.
+
+### Hand off
 
 End with the recap and the continuation prompt for `spec-unit` on unit
 01, and recommend a new session: the planning conversation is long, and
@@ -303,6 +334,21 @@ point does not load it by default.
 Do not start a spec or code in the same turn. Planning ends here so the
 user can review the files with a clear head.
 
+## Revising a finished plan
+
+When the user wants to change a finished plan, or has edited context
+files by hand:
+
+1. Ask what changed and why; apply the answer rule to the change.
+2. Update every file it touches: `project-overview.md` and the build plan
+   together for scope, and any other context file affected.
+3. Run the consistency pass again on the changed files.
+4. Apply the numbering rule from Step 3. Never edit the spec of a
+   Completed unit.
+5. List specs of unbuilt units that the change makes stale, and add them
+   to Open Questions in the tracker so `spec-unit` revises them.
+6. Record the decision and reason under Architecture Decisions.
+
 ## Recap
 
 Whenever this skill stops (planning finished, or the user pauses), the
@@ -311,7 +357,7 @@ at a glance: the win first, then one next action, then a numbered list,
 one item per line, under about 15 lines in all.
 
 ```
-**Done:** plan for Readlater. 7 files in `context/`, 7 units.
+**Done:** plan for Readlater. 7 files in `context/`, 11 units.
 
 **Next:** skim `context/project-overview.md` (2 min), then paste the
 prompt below into a new session.
@@ -322,7 +368,7 @@ prompt below into a new session.
 3. UI — dark only, 15 color tokens, single column
 4. Standards — strict TS, zod in every action, one response shape
 5. Workflow — verify: `npm run typecheck`, `lint`, `build`
-6. Build plan — 7 units; first: 01 setup + sign-in, 02 schema, 03 titles
+6. Build plan — 11 units; first: 01 setup + sign-in, 02 schema, 03 titles
 
 **Open:** 1 — hide old read links? (assumed: no)
 ```

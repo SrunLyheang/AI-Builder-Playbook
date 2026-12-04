@@ -16,8 +16,7 @@ spec exactly; do not infer or invent behavior.
 Split a step if it combines:
 
 - Database schema changes and UI changes
-- A server action and the component that calls it, when either is
-  larger than one file
+- A server action and the component that calls it
 - Anything that touches title fetching plus anything else
 
 If a change cannot be verified end to end quickly, split it.

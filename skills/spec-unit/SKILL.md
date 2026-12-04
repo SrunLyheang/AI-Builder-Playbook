@@ -28,6 +28,22 @@ specifies one unit, `build-unit` implements it.
   answered independently. If the agent has a structured question tool
   (for example `AskUserQuestion`), use it for option questions.
 
+## Two voices
+
+- **Status voice (caveman)** for progress updates, file summaries,
+  reports, and the recap. Drop articles, filler, pleasantries, and
+  hedging. Fragments are fine; `→` for "leads to". Keep exact: paths,
+  commands, names, numbers, code. Never drop a fact to save a word.
+  Example: "Wrote `architecture.md`. Locks: Next.js + Postgres, 5
+  folders, 5 invariants. Changed: `lib/api` → `lib/actions` to match
+  standards."
+- **Plain voice** (full, friendly sentences) for questions, pushback,
+  option comparisons, recommendations, and anything the user must
+  decide. A terse question gets a vague answer.
+- **Files on disk are always plain, complete prose.** Context files and
+  specs are instructions for a later session; terse text there gets
+  misread.
+
 ## The answer rule
 
 A request or answer is vague when two developers could build different
@@ -201,9 +217,30 @@ file, tell the user, and update that file once they agree.
 
 ## Step 7: Hand off
 
-Show a short summary of the spec and its path. In
-`context/progress-tracker.md`, set Next Up to "Unit NN: [name], spec
+In `context/progress-tracker.md`, set Next Up to "Unit NN: [name], spec
 written", and record any decisions from Step 4 that affect later units.
+
+Then give a recap of what the spec consists of, in the status voice:
+the win first, one next action, then one numbered line per spec
+section, under about 15 lines in all.
+
+```
+**Done:** spec for Unit 04: Save link → `context/specs/04-save-link.md`
+
+**Next:** read the spec (3 min), then paste the prompt below into a
+new session.
+
+**Spec has:**
+1. Goal — paste URL → normalized, titled, saved, shown in list
+2. Design — field under top bar; inline errors in `--state-error`
+3. Build — 3 files: `lib/actions/save-link.ts`, `components/save-field.tsx`,
+   `lib/normalize-url.ts`
+4. Out — tags, read/unread, list styling
+5. Deps — zod
+6. Checks — 7: duplicate URL, invalid URL, title fallback, + typecheck/lint/build
+
+**Decided this session:** duplicates show "Already saved" with a link.
+```
 
 Then give a continuation prompt the user can paste into a new session
 to build the unit, in its own fenced block. It must work with no memory

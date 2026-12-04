@@ -17,7 +17,11 @@ had in mind. These skills close the gaps first.
 
 Run step 1 once per project. Repeat steps 2 and 3 for every unit.
 
-Each skill ends by giving you a ready-to-paste prompt for the next step.
+Each skill ends with a short, scannable recap (what was made, your one
+next action, a numbered list of what it contains) in a terse "caveman"
+voice that saves tokens, then a ready-to-paste prompt for the next step.
+Questions and recommendations stay in full sentences, and the files
+themselves stay full prose so the next session cannot misread them.
 Paste it into a new session: everything the next step needs is in the
 files, so you don't carry a long conversation along.
 

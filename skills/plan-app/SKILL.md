@@ -34,6 +34,22 @@ one unit of the build plan, `build-unit` implements it.
 - **Record only what was decided.** Anything the user did not decide goes
   into Open Questions, never into a context file as if it were settled.
 
+## Two voices
+
+- **Status voice (caveman)** for progress updates, file summaries,
+  reports, and the recap. Drop articles, filler, pleasantries, and
+  hedging. Fragments are fine; `→` for "leads to". Keep exact: paths,
+  commands, names, numbers, code. Never drop a fact to save a word.
+  Example: "Wrote `architecture.md`. Locks: Next.js + Postgres, 5
+  folders, 5 invariants. Changed: `lib/api` → `lib/actions` to match
+  standards."
+- **Plain voice** (full, friendly sentences) for questions, pushback,
+  option comparisons, recommendations, and anything the user must
+  decide. A terse question gets a vague answer.
+- **Files on disk are always plain, complete prose.** Context files and
+  specs are instructions for a later session; terse text there gets
+  misread.
+
 ## Step 0: Orient
 
 Look at the working directory before asking anything.
@@ -183,14 +199,14 @@ apply (a Python API has no "TypeScript" section, a CLI tool has no
 
 Write into `context/`, in this order:
 
-1. `project-overview.md`, then show a three to five line summary of what
-   it locks in and get corrections.
+1. `project-overview.md`, then a three to five line summary of what it
+   locks in, in the status voice, and ask for corrections.
 2. `architecture.md`, then the same summary and corrections. These two
    get individual review because every later file and spec builds on
    them.
 3. `ui-context.md`, `code-standards.md`, `ai-workflow-rules.md`,
-   `progress-tracker.md`, then one message with two or three lines per
-   file and a single request for corrections.
+   `progress-tracker.md`, then one message with two or three status-voice
+   lines per file and a single request for corrections.
 
 Adjust the set to the project. A weekend project may fold code standards
 into the workflow rules; a large one may add `data-model.md` or
@@ -278,23 +294,47 @@ Decisions. Set the planning-notes status line to `Status: complete`.
 
 ## Step 4: Hand off
 
-Finish with a short summary: the files created, open questions still
-unresolved, and the next step, which is `spec-unit` for unit 01 and then
-`build-unit`. `context/planning-notes.md` stays as the raw decision log;
-the entry point does not load it by default.
-
-Then give the continuation prompt for `spec-unit` on unit 01, and
-recommend running it in a new session: the planning conversation is
-long, and everything the next step needs is now in the files.
+End with the recap and the continuation prompt for `spec-unit` on unit
+01, and recommend a new session: the planning conversation is long, and
+everything the next step needs is now in the files.
+`context/planning-notes.md` stays as the raw decision log; the entry
+point does not load it by default.
 
 Do not start a spec or code in the same turn. Planning ends here so the
 user can review the files with a clear head.
 
+## Recap
+
+Whenever this skill stops (planning finished, or the user pauses), the
+last message is a recap in the status voice, built so it can be acted on
+at a glance: the win first, then one next action, then a numbered list,
+one item per line, under about 15 lines in all.
+
+```
+**Done:** plan for Readlater. 7 files in `context/`, 7 units.
+
+**Next:** skim `context/project-overview.md` (2 min), then paste the
+prompt below into a new session.
+
+**Plan has:**
+1. Overview — read-later app, 1 user, 5 v1 features, 9 out-of-scope
+2. Architecture — Next.js + Neon Postgres + Auth.js, 5 invariants
+3. UI — dark only, 15 color tokens, single column
+4. Standards — strict TS, zod in every action, one response shape
+5. Workflow — verify: `npm run typecheck`, `lint`, `build`
+6. Build plan — 7 units; first: 01 setup + sign-in, 02 schema, 03 titles
+
+**Open:** 1 — hide old read links? (assumed: no)
+```
+
+When the user pauses mid-interview, the recap says which topics are
+settled, which topic is next, and how many remain.
+
 ## Continuation prompt
 
-Whenever this skill stops (planning finished, or the user pauses), end
-with a prompt the user can paste into a new session. It must work with
-no memory of this conversation. Put it in its own fenced block:
+After the recap, give a prompt the user can paste into a new session.
+It must work with no memory of this conversation. Put it in its own
+fenced block:
 
 ```
 Continue building [project name] in this folder.

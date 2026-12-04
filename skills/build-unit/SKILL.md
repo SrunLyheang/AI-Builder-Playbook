@@ -41,6 +41,22 @@ Stop and tell the user if:
 - a unit this one depends on is not Completed in the progress tracker
 - the spec conflicts with an invariant in `architecture.md`
 
+## Two voices
+
+- **Status voice (caveman)** for progress updates, file summaries,
+  reports, and the recap. Drop articles, filler, pleasantries, and
+  hedging. Fragments are fine; `→` for "leads to". Keep exact: paths,
+  commands, names, numbers, code. Never drop a fact to save a word.
+  Example: "Wrote `architecture.md`. Locks: Next.js + Postgres, 5
+  folders, 5 invariants. Changed: `lib/api` → `lib/actions` to match
+  standards."
+- **Plain voice** (full, friendly sentences) for questions, pushback,
+  option comparisons, recommendations, and anything the user must
+  decide. A terse question gets a vague answer.
+- **Files on disk are always plain, complete prose.** Context files and
+  specs are instructions for a later session; terse text there gets
+  misread.
+
 ## The answer rule
 
 A request is vague when it could be carried out in more than one way:
@@ -153,19 +169,32 @@ scope, stop and explain.
 
 ### Report
 
-Give the user:
+Report as a recap in the status voice: the win first, the user's next
+action second, then numbered lines, under about 15 lines in all.
 
-- what was built, as a short list of files created or changed
-- the checklist, each item marked passed, failed, or needs your check
-- how to try it (the command to run and where to look)
-- anything noticed outside the unit's scope
-- any spec gap that was resolved and how
+```
+**Built:** Unit 04: Save link. 3 files new, 1 changed.
 
-Leave the unit In Progress. It is complete when the user says so.
+**Next:** run `npm run dev`, open http://localhost:3000, paste a link (2 min).
 
-End the report with a continuation prompt (see "Continuation prompt"
-below) for checking the unit in a new session: correct it if something
-does not match the spec, or close it if it works.
+**Checks:** 6 passed · 0 failed · 2 need you
+1. Needs you — save field looks right on phone width
+2. Needs you — title appears for a real site (network)
+
+**Files:** `lib/actions/save-link.ts`, `components/save-field.tsx`,
+`lib/normalize-url.ts`, `app/page.tsx` (field added)
+
+**Spec gap fixed:** `www.` stripped in normalization (you chose this).
+**Outside scope, not touched:** `top-bar.tsx` avatar has no alt text.
+```
+
+Leave lines out when they have nothing to say (no gaps, nothing outside
+scope). Leave the unit In Progress; it is complete when the user says
+so.
+
+End with a continuation prompt (see "Continuation prompt" below) for
+checking the unit in a new session: correct it if something does not
+match the spec, or close it if it works.
 
 ## Mode 2: Correct
 
@@ -205,9 +234,10 @@ Used when the user confirms the unit works.
 5. Commit the work with a message naming the unit. Ask whether to merge
    the branch into the main branch. Push or open a pull request only
    when the user asks.
-6. Tell the user the next step and give a continuation prompt for
-   `spec-unit` on the next unit. If this was the last unit in the build
-   plan, say so and skip the prompt.
+6. Give a recap in the status voice (unit closed, units done out of
+   total, next unit, branch merged or not, one next action), then a
+   continuation prompt for `spec-unit` on the next unit. If this was the
+   last unit in the build plan, say so and skip the prompt.
 
 Do not start the next unit in the same turn.
 

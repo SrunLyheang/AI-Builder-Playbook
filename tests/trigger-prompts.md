@@ -63,5 +63,9 @@ a skill's `description`.
   finished when the files and build plan are complete.
 - spec-unit skips questions for a unit with no gaps instead of inventing
   them; its checklist items read "When ..., ...".
+- Each skill ends with a recap: win first, one next action, numbered
+  lines, under about 15 lines, in terse status voice; then the prompt.
+- Questions, pushback, and option comparisons stay in full sentences;
+  context files and specs stay full prose, never caveman.
 - build-unit's review catches a planted out-of-scope change before the
   report.
